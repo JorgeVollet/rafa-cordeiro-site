@@ -21,10 +21,10 @@ function Marca() {
       className="inline-block transition-opacity duration-300 hover:opacity-90"
     >
       <img
-        src="/imagens/logo.png"
+        src="/imagens/logo.webp"
         alt="Dr. Rafael Cordeiro dos Santos, neurocirurgião"
-        width={720}
-        height={359}
+        width={440}
+        height={219}
         loading="lazy"
         className="block h-auto w-[220px] sm:w-[250px]"
       />

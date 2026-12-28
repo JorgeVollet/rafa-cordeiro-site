@@ -1,9 +1,14 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { whatsappLink } from "@/data/site";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { usePodeEfeitoPesado } from "@/lib/useMediaQuery";
 
-/** §9 CTA intermediário — "procure o quanto antes". */
+/**
+ * §9 CTA intermediário — "procure o quanto antes". A cena 3D (Spline) só
+ * carrega em tela de computador; no celular fica o degradê, que já é o fundo.
+ */
 export function CtaIntermediario() {
+  const comCena3D = usePodeEfeitoPesado(1024);
   return (
     <section className="bg-[#33506E] py-20 sm:py-24">
       <div className="mx-auto max-w-[1654px] px-5 sm:px-8">
@@ -13,18 +18,20 @@ export function CtaIntermediario() {
             className="absolute inset-0"
             style={{ background: "linear-gradient(120deg,#3C5E83 0%,#243C56 78%)" }}
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-50 mix-blend-overlay"
-          >
-            <iframe
-              src="https://my.spline.design/flowingribbon-TlkEaNrvCCNZuJBNJN3LXpRF"
-              title="Animação de fundo (Spline)"
-              loading="lazy"
-              tabIndex={-1}
-              className="h-full w-full border-0"
-            />
-          </div>
+          {comCena3D && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-50 mix-blend-overlay"
+            >
+              <iframe
+                src="https://my.spline.design/flowingribbon-TlkEaNrvCCNZuJBNJN3LXpRF"
+                title="Animação de fundo (Spline)"
+                loading="lazy"
+                tabIndex={-1}
+                className="h-full w-full border-0"
+              />
+            </div>
+          )}
           <div
             aria-hidden="true"
             className="animate-float pointer-events-none absolute -right-10 -top-10 size-72 rounded-full bg-[#2979FF] opacity-20 blur-[90px]"

@@ -79,7 +79,9 @@ export function Header() {
           className={`relative z-10 inline-block leading-none transition-all duration-300 ease-out hover:opacity-90 ${logoState}`}
         >
           <img
-            src="/imagens/logo.png"
+            src="/imagens/logo.webp"
+            width={440}
+            height={219}
             alt="Dr. Rafael Cordeiro dos Santos, neurocirurgião"
             className="block h-[89px] w-auto drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] sm:h-[105px]"
           />

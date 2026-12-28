@@ -13,7 +13,10 @@ export function BoasVindas() {
             <div className="relative mx-auto w-full max-w-sm">
               <div className="overflow-hidden rounded-[1.75rem] border border-[#E6ECF5] shadow-[0_34px_64px_-32px_rgba(22,38,58,0.35)]">
                 <img
-                  src="/imagens/rafa-cirurgia.png"
+                  src="/imagens/rafa-cirurgia.webp"
+                  width={720}
+                  height={1082}
+                  loading="lazy"
                   alt="Dr. Rafael Cordeiro dos Santos em cirurgia de coluna"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />

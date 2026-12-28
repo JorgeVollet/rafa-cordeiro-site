@@ -60,7 +60,8 @@ export function BlogDestaque() {
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
-                    src="/imagens/hero-neural.jpg"
+                    src="/imagens/hero-neural-sm.webp"
+                    loading="lazy"
                     alt=""
                     aria-hidden="true"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

@@ -51,3 +51,4 @@ REUNIOES/
 
 # Vercel CLI (vínculo local do projeto; o .env.local já cai no .env.* acima)
 .vercel
+ENTREGAS/

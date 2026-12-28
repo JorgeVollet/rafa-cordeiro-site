@@ -41,7 +41,8 @@ export function Instagram() {
                 aria-label="Ver no Instagram"
               >
                 <img
-                  src="/imagens/hero-neural.jpg"
+                  src="/imagens/hero-neural-sm.webp"
+                  loading="lazy"
                   alt=""
                   aria-hidden="true"
                   className="h-full w-full object-cover opacity-70 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"

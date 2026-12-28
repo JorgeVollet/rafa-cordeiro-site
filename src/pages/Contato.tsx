@@ -309,7 +309,8 @@ export function Contato() {
             <Reveal delay={120}>
               <div className="relative h-full min-h-[320px] overflow-hidden rounded-[1.75rem] border border-white/15">
                 <img
-                  src="/imagens/hero-neural.jpg"
+                  src="/imagens/hero-neural-sm.webp"
+                  loading="lazy"
                   alt=""
                   aria-hidden="true"
                   className="absolute inset-0 h-full w-full object-cover opacity-90"

@@ -27,7 +27,9 @@ export function Sobre() {
               <div className="relative mx-auto w-full max-w-sm">
                 <div className="overflow-hidden rounded-[1.75rem] border border-white/15 shadow-[0_34px_70px_-30px_rgba(0,0,0,0.6)]">
                   <img
-                    src="/imagens/rafa-cirurgia.png"
+                    src="/imagens/rafa-cirurgia.webp"
+                    width={720}
+                    height={1082}
                     alt="Dr. Rafael Cordeiro dos Santos em cirurgia de coluna"
                     className="aspect-[4/5] w-full object-cover object-top"
                   />

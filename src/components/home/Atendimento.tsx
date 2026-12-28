@@ -78,7 +78,8 @@ export function Atendimento() {
           <Reveal delay={120}>
             <div className="relative h-full min-h-[320px] overflow-hidden rounded-[1.75rem] border border-[#E6ECF5]">
               <img
-                src="/imagens/hero-neural.jpg"
+                src="/imagens/hero-neural-sm.webp"
+                loading="lazy"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover opacity-90"

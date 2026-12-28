@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { site, whatsappLink } from "@/data/site";
 import { WhatsAppIcon, ArrowRightIcon, ShieldCheckIcon } from "@/components/ui/icons";
+import { usePodeEfeitoPesado } from "@/lib/useMediaQuery";
 
 /**
  * Faixa de destaques (ajustada com o Dr. Rafael em 16/11/2026): registro
@@ -12,20 +13,39 @@ const stats: { l: string; v: string[] }[] = [
   { l: "acolhimento individualizado", v: ["Atendimento humanizado"] },
 ];
 
-/** §1 Hero + §2 Faixa de números (fundo neural em vídeo, full-bleed). */
+/** Prioridade de download (React 18 não conhece fetchPriority em camelCase). */
+const prioridadeAlta = { fetchpriority: "high" } as Record<string, string>;
+
+/**
+ * §1 Hero + §2 Faixa de números. Fundo neural: vídeo (1,5 MB) só em tela
+ * grande; no celular, imagem WebP leve no lugar (o vídeo nem é baixado).
+ */
 export function Hero() {
+  const comVideo = usePodeEfeitoPesado(768);
   return (
     <section id="hero" className="relative isolate overflow-hidden">
-      <video
-        src="/videos/videohero.mp4"
-        poster="/imagens/hero-neural.jpg"
-        autoPlay
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
-      />
+      {comVideo ? (
+        <video
+          src="/videos/videohero.mp4"
+          poster="/imagens/hero-neural.webp"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
+        />
+      ) : (
+        <img
+          src="/imagens/hero-neural-sm.webp"
+          alt=""
+          aria-hidden="true"
+          width={800}
+          height={458}
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
+        />
+      )}
       {/* Escurece à esquerda para o texto; deixa o neural respirar à direita */}
       <div
         aria-hidden="true"
@@ -97,16 +117,19 @@ export function Hero() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/15 bg-white/[0.08] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] ring-1 ring-white/5 backdrop-blur-[10px]">
             <img
-              src="/imagens/dr-rafael-recorte.png"
+              src="/imagens/dr-rafael-recorte.webp"
               onError={(e) => {
                 const t = e.currentTarget;
                 if (!t.dataset.fb) {
                   t.dataset.fb = "1";
-                  t.src = "/imagens/dr-rafael.png";
+                  t.src = "/imagens/dr-rafael.webp";
                 }
               }}
               alt="Dr. Rafael Cordeiro dos Santos, neurocirurgião"
+              width={800}
+              height={1202}
               loading="eager"
+              {...prioridadeAlta}
               className="absolute inset-0 h-full w-full translate-y-[30px] object-cover object-top"
             />
           </div>
