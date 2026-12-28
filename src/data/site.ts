@@ -18,7 +18,7 @@ const WHATSAPP_NUMERO = (import.meta.env.VITE_WHATSAPP_NUMBER || "").replace(/\D
  * Quando o domínio do Rafa estiver ligado na Vercel, trocar só esta linha
  * (ou a variável VITE_SITE_URL) — o sitemap e o robots leem o mesmo valor.
  */
-const SITE_URL_PADRAO = "https://rafa-cordeiro-site.vercel.app";
+const SITE_URL_PADRAO = "https://www.rafaelcordeironeuro.com.br"; // domínio oficial desde 28/12/2026
 const DOMINIO_DE_TERCEIRO = "rafaelcordeiro.com.br";
 
 function urlDoSite(valor: string | undefined): string {
@@ -131,7 +131,7 @@ export const site = {
   umami: {
     websiteId: "c59671e0-417d-46b4-bd65-ac298a54c2a7" as string, // "Dr. Rafael Cordeiro" — criado em 17/11/2026
     src: "https://cloud.umami.is/script.js",
-    dominios: "rafa-cordeiro-site.vercel.app" as string,
+    dominios: "www.rafaelcordeironeuro.com.br,rafaelcordeironeuro.com.br" as string,
   },
 
   // Disclaimer CFM — exibido no rodapé de todas as páginas (§9 do plano)

@@ -9,7 +9,7 @@ import { fileURLToPath, URL } from "node:url";
  * (domínio de outra pessoa). Trocar aqui E lá quando o domínio do Rafa entrar,
  * ou definir VITE_SITE_URL na Vercel (os dois leem a variável).
  */
-const SITE_URL_PADRAO = "https://rafa-cordeiro-site.vercel.app";
+const SITE_URL_PADRAO = "https://www.rafaelcordeironeuro.com.br"; // domínio oficial desde 28/12/2026
 
 /** Data de hoje no fuso de Brasília (toISOString é UTC e pula o dia à noite). */
 function hojeBrasilia(): string {
